@@ -10,7 +10,7 @@ public class FinancialData
 
 
     //what is going to be tracked   
-    public required UserData userData { get; init; }
+    public UserData userData { get; init; }
 
     public double MoneyAmount { get { return _MoneyAmount; } private set { _MoneyAmount = value; } }
     private double _MoneyAmount;
@@ -23,11 +23,16 @@ public class FinancialData
     private List<FixCost> _FixCost = new List<FixCost>();
     private static int FixCostId = 0;
 
-    public double Subscriptions { get { return _Subscriptions; } private set { _Subscriptions = value; } }
-    private double _Subscriptions;
+    public List<Subscriptions> SubscriptionsList { get { return _SubscriptionsList; } private set { _SubscriptionsList = value; } }
+    private List<Subscriptions> _SubscriptionsList = new List<Subscriptions>();
+    private static int SubcriptionId = 0;
 
     //UPDATE UPDATE UPDATE
-    static FinancialData() => FixCostId = 1; // inits the FixCost ID at CompileTime, will be Updated Later - just for testing
+    static FinancialData()
+    {
+        FixCostId = 1; // inits the FixCost ID at CompileTime, will be Updated Later - just for testing
+        SubcriptionId = 1;
+    }
 
 
     //constructor for the FinancalData class
@@ -40,7 +45,6 @@ public class FinancialData
         // standart amount is init on zerooo, will be addad later through UI
         MoneyAmount = 0;
         MonthlyIncome = 0;
-        Subscriptions = 0;
     }
 
     public void EditMontlyIncom(double Amount)
@@ -49,28 +53,42 @@ public class FinancialData
         if (Amount > 0)
         {
             MonthlyIncome += Amount;
-            Console.WriteLine("Added Money to MonthlyIncome" + Amount);
+            Console.WriteLine($"Added Money to MonthlyIncome[{MonthlyIncome}]" + Amount);
         }
         else if (Amount < 0 || Amount.ToString().Contains("-"))
         {
             MonthlyIncome += Amount;
-            Console.WriteLine("Removed Money from MontlyIncome" + Amount);
+            Console.WriteLine($"Removed Money from MontlyIncome [{MonthlyIncome}]" + Amount);
         }
     }
 
-    public void AddFixCost(string Name, string Description, double Amount)
+    public void AddFixCost(FixCost f)
     {
         FixCost.Add(new FixCost()
         {
             //inits 
-            Id = FixCostId + 1,
-            FixCostName = Name,
-            FixCostDescription = Description,
-            FixCostAmount = Amount,
+            Id = FixCostId++,
+            FixCostName = f.FixCostName,
+            FixCostDescription = f.FixCostDescription,
+            FixCostAmount = f.FixCostAmount,
         }
         );
-
-
+        Console.WriteLine($"Added {FixCostId}, {f.FixCostName} Addad to List");
     }
+
+    public void AddSubscirptions(Subscriptions s)
+    {
+        this.SubscriptionsList.Add(new Subscriptions()
+        {
+            //inits string Name, string Description, double Amount
+            Id = SubcriptionId++,
+            SubscriptionName = s.SubscriptionName,
+            SubscriptionDescription = s.SubscriptionDescription,
+            SubscriptionAmount = s.SubscriptionAmount,
+        }
+            );
+        Console.WriteLine($"Added {FixCostId}, {s.SubscriptionName} Addad to List");
+    }
+
 
 }

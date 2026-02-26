@@ -26,8 +26,8 @@ namespace FinanceService.Models
         }
         public UserData(string? UserName)
         {
-            this.Id = _id + 1;
-            this.InternalUserId = _InitInternalUserId + 1;
+            this.Id = _id++;
+            this.InternalUserId = _InitInternalUserId ++;
             //check if the UserName String is valid
             if (string.IsNullOrEmpty(UserName) || string.IsNullOrWhiteSpace(UserName))
                 this.UserName = "NewUser #" + this.InternalUserId;

@@ -1,12 +1,13 @@
 ﻿using FinanceService.Models;
-
+using financeBackend;
 namespace FinanceService;
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        var user = new UserData("paul");
-        Console.WriteLine($"{user.Id}, {user.InternalUserId}, {user.UserName}, {user.CreationDate}");
+        //Add some more Tests, after new addition od the Models Subscription and FixCost. 
+        var test = new TestFinanceData();
+        test.Test();
     }
 }

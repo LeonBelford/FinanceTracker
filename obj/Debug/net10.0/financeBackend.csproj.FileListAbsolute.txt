@@ -12,3 +12,4 @@
 /home/n/Projekts/C#/financeBackend/obj/Debug/net10.0/financeBackend.pdb
 /home/n/Projekts/C#/financeBackend/obj/Debug/net10.0/financeBackend.genruntimeconfig.cache
 /home/n/Projekts/C#/financeBackend/obj/Debug/net10.0/ref/financeBackend.dll
+/home/n/Projekts/C#/financeBackend/obj/Debug/net10.0/financeBackend.sourcelink.json

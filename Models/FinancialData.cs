@@ -23,6 +23,7 @@ public class FinancialData
     private List<FixCost> _FixCost = new List<FixCost>();
     private static int FixCostId = 0;
 
+            
     public List<Subscriptions> SubscriptionsList { get { return _SubscriptionsList; } private set { _SubscriptionsList = value; } }
     private List<Subscriptions> _SubscriptionsList = new List<Subscriptions>();
     private static int SubcriptionId = 0;
@@ -43,7 +44,9 @@ public class FinancialData
         Id = this.userData.Id; // adds the UserData ID to the FinancialData ID on Creation 
 
         // standart amount is init on zerooo, will be addad later through UI
+        
         MoneyAmount = 0;
+        //TODO add a Method to add Monthly Incomes, prob a List again lol
         MonthlyIncome = 0;
     }
 
@@ -73,7 +76,7 @@ public class FinancialData
             FixCostAmount = f.FixCostAmount,
         }
         );
-        Console.WriteLine($"Added {FixCostId}, {f.FixCostName} Addad to List");
+        Console.WriteLine($"Added {f.FixCostName} Addad to List");
     }
 
     public void AddSubscirptions(Subscriptions s)
@@ -87,8 +90,28 @@ public class FinancialData
             SubscriptionAmount = s.SubscriptionAmount,
         }
             );
-        Console.WriteLine($"Added {FixCostId}, {s.SubscriptionName} Addad to List");
+        Console.WriteLine($"Added, {s.SubscriptionName} Addad to List");
     }
 
+    public void CalcMonthlyMoney()
+    {
+        // calc the sum of all Subscriptions
+        double SubSum = 0;
+        foreach (var s in this.SubscriptionsList)
+        {
+            SubSum += s.SubscriptionAmount;
+        }
+
+        //calc the sum of all FixCost
+        double FixSum = 0;
+        foreach (var f in this.FixCost)
+        {
+            FixSum += f.FixCostAmount;
+        }
+        MonthlyIncome = 1600;
+        MoneyAmount = MonthlyIncome - (FixSum + SubSum);
+        
+
+    }
 
 }
